@@ -1,0 +1,12 @@
+supplychain-envelope-stdlib
+Copyright 2026 HybridSystemArchitect (HYB Systems)
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Contact (technical and commercial OEM / licensing inquiries): hybridarchitect@proton.me
+GitHub: https://github.com/Hybrid-System-Architect
+X: https://x.com/hybridboundary
+
+This repository contains no third-party code and no third-party test vectors. The self-test fixtures in fixtures/
+were generated fresh with tools/make_fixtures.py (random keys, artifacts, leaves and checkpoints); expected RFC 8785
+outputs were produced by Node.js as an independent reference. They are released under the same licence as the code.

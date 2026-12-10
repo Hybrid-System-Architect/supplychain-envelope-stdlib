@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "supplychain-envelope-stdlib"
+version = "0.2.0"
+description = "Offline verification of RFC 9162 Merkle proofs, C2SP signed-note checkpoints (Ed25519 / ML-DSA-44 cosignatures), COSE_Sign1, DSSE + in-toto Statement v1 and RFC 8785 JCS - CPython standard library only"
+readme = "README.md"
+license = {text = "Apache-2.0"}
+authors = [{name = "HybridSystemArchitect (HYB Systems)", email = "hybridarchitect@proton.me"}]
+maintainers = [{name = "HybridSystemArchitect (HYB Systems)", email = "hybridarchitect@proton.me"}]
+requires-python = ">=3.11"
+dependencies = []
+classifiers = ["License :: OSI Approved :: Apache Software License", "Programming Language :: Python :: 3",
+               "Programming Language :: Python :: 3.11", "Programming Language :: Python :: 3.12",
+               "Programming Language :: Python :: 3.13", "Topic :: Security :: Cryptography"]
+
+[project.urls]
+Homepage = "https://github.com/Hybrid-System-Architect/supplychain-envelope-stdlib"
+Source = "https://github.com/Hybrid-System-Architect/supplychain-envelope-stdlib"
+Maintainer = "https://github.com/Hybrid-System-Architect"
+X = "https://x.com/hybridboundary"
+
+[project.scripts]
+supplychain-envelope = "supplychain_envelope.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
