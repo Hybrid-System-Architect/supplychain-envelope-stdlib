@@ -1,0 +1,10 @@
+{
+ "payloadType": "application/vnd.in-toto+json",
+ "payload": "eyJfdHlwZSI6ICJodHRwczovL2luLXRvdG8uaW8vU3RhdGVtZW50L3YxIiwgInN1YmplY3QiOiBbeyJuYW1lIjogIi4uLy4uL291dHNpZGUudHh0IiwgImRpZ2VzdCI6IHsic2hhMjU2IjogIjAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAifX1dLCAicHJlZGljYXRlVHlwZSI6ICJodHRwczovL2V4YW1wbGUub3JnL2J1aWxkLXByb3ZlbmFuY2UvdjAiLCAicHJlZGljYXRlIjogeyJidWlsZGVyIjogImZpeHR1cmUifX0=",
+ "signatures": [
+  {
+   "keyid": "",
+   "sig": "nY3EVY4PM11BmlMyAEBm4O268PaCEi1mOubHn98CDl/uacaKmUnI22aoxPLNAtT7S2eecd6yAc6zPG+3z7OgAA=="
+  }
+ ]
+}

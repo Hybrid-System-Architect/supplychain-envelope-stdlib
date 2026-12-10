@@ -1,0 +1,1037 @@
+{
+ "cases": [
+  {
+   "args": {
+    "files": [
+     "merkle/leaf_00.bin"
+    ]
+   },
+   "command": "merkle-root",
+   "expect": {
+    "root": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+   },
+   "expect_valid": true,
+   "id": "merkle-root-1",
+   "note": "independent iterative MTH agrees"
+  },
+  {
+   "args": {
+    "files": [
+     "merkle/leaf_00.bin",
+     "merkle/leaf_01.bin",
+     "merkle/leaf_02.bin",
+     "merkle/leaf_03.bin",
+     "merkle/leaf_04.bin",
+     "merkle/leaf_05.bin",
+     "merkle/leaf_06.bin"
+    ]
+   },
+   "command": "merkle-root",
+   "expect": {
+    "root": "bbda348ea72f9a583676a54e1483f61bb73470721890f2b4355c073c58b6de76"
+   },
+   "expect_valid": true,
+   "id": "merkle-root-7",
+   "note": "independent iterative MTH agrees"
+  },
+  {
+   "args": {
+    "files": [
+     "merkle/leaf_00.bin",
+     "merkle/leaf_01.bin",
+     "merkle/leaf_02.bin",
+     "merkle/leaf_03.bin",
+     "merkle/leaf_04.bin",
+     "merkle/leaf_05.bin",
+     "merkle/leaf_06.bin",
+     "merkle/leaf_07.bin",
+     "merkle/leaf_08.bin",
+     "merkle/leaf_09.bin",
+     "merkle/leaf_10.bin",
+     "merkle/leaf_11.bin",
+     "merkle/leaf_12.bin"
+    ]
+   },
+   "command": "merkle-root",
+   "expect": {
+    "root": "e9f47aeeb621860b4758edb44e229551af79539e48e14618f304aa1e30a3b7ac"
+   },
+   "expect_valid": true,
+   "id": "merkle-root-13",
+   "note": "independent iterative MTH agrees"
+  },
+  {
+   "args": {
+    "files": []
+   },
+   "command": "merkle-root",
+   "expect": {
+    "root": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   "expect_valid": true,
+   "id": "merkle-root-empty",
+   "note": "empty tree = SHA-256('')"
+  },
+  {
+   "args": {
+    "index": 0,
+    "leaf": "merkle/leaf_00.bin",
+    "path": "205022e3428b7c8276cf247b36e4e512db5651e5cb3472c253d9ee893a8ac750,37827433703ef257b7350113a6229c763ca841d628fb9f38f6da1b7cc752bac2,2f4ec503cc298e623b48fa21c126b2824ee41f1efabf8f45b933f523164740c9,ce636718f1e94640da9a4baa222a87ddccccbc23b8de8ac29e8179668c2e5f74",
+    "root": "e9f47aeeb621860b4758edb44e229551af79539e48e14618f304aa1e30a3b7ac",
+    "size": 13
+   },
+   "command": "merkle-inclusion",
+   "expect": {},
+   "expect_valid": true,
+   "id": "merkle-inclusion-13-0",
+   "note": ""
+  },
+  {
+   "args": {
+    "index": 5,
+    "leaf": "merkle/leaf_05.bin",
+    "path": "5fb351965e6c2bfcf291364009e4795dba0de65cd1a1cd940707621fc17f3700,c61fca8ae4d4a6c9cd882dda3ab85c9972a0bc967771f5c81eb162415bf396c9,17f5646b474ef325f8f14b1dbb77e2b3b927cce5be66d779b548b89b0d38559c,ce636718f1e94640da9a4baa222a87ddccccbc23b8de8ac29e8179668c2e5f74",
+    "root": "e9f47aeeb621860b4758edb44e229551af79539e48e14618f304aa1e30a3b7ac",
+    "size": 13
+   },
+   "command": "merkle-inclusion",
+   "expect": {},
+   "expect_valid": true,
+   "id": "merkle-inclusion-13-5",
+   "note": ""
+  },
+  {
+   "args": {
+    "index": 12,
+    "leaf": "merkle/leaf_12.bin",
+    "path": "6ad6d666c6905fba7467e3c5864e115b25394a36f7fac1adf4a161d4bd30f0b8,5c52ca436d13343e9dd31c584f9e041084a2a3a3ff95b220f7bc0e96fa27321d",
+    "root": "e9f47aeeb621860b4758edb44e229551af79539e48e14618f304aa1e30a3b7ac",
+    "size": 13
+   },
+   "command": "merkle-inclusion",
+   "expect": {},
+   "expect_valid": true,
+   "id": "merkle-inclusion-13-12",
+   "note": ""
+  },
+  {
+   "args": {
+    "index": 6,
+    "leaf": "merkle/leaf_05.bin",
+    "path": "5fb351965e6c2bfcf291364009e4795dba0de65cd1a1cd940707621fc17f3700,c61fca8ae4d4a6c9cd882dda3ab85c9972a0bc967771f5c81eb162415bf396c9,17f5646b474ef325f8f14b1dbb77e2b3b927cce5be66d779b548b89b0d38559c,ce636718f1e94640da9a4baa222a87ddccccbc23b8de8ac29e8179668c2e5f74",
+    "root": "e9f47aeeb621860b4758edb44e229551af79539e48e14618f304aa1e30a3b7ac",
+    "size": 13
+   },
+   "command": "merkle-inclusion",
+   "expect": {},
+   "expect_valid": false,
+   "id": "merkle-inclusion-wrong-index",
+   "note": "proof of leaf 5 claimed for index 6"
+  },
+  {
+   "args": {
+    "index": 5,
+    "leaf": "merkle/leaf_05.bin",
+    "path": "5fb351965e6c2bfcf291364009e4795dba0de65cd1a1cd940707621fc17f3700,c71fca8ae4d4a6c9cd882dda3ab85c9972a0bc967771f5c81eb162415bf396c9,17f5646b474ef325f8f14b1dbb77e2b3b927cce5be66d779b548b89b0d38559c,ce636718f1e94640da9a4baa222a87ddccccbc23b8de8ac29e8179668c2e5f74",
+    "root": "e9f47aeeb621860b4758edb44e229551af79539e48e14618f304aa1e30a3b7ac",
+    "size": 13
+   },
+   "command": "merkle-inclusion",
+   "expect": {},
+   "expect_valid": false,
+   "id": "merkle-inclusion-tampered-path",
+   "note": ""
+  },
+  {
+   "args": {
+    "index": 5,
+    "leaf": "merkle/leaf_05.bin",
+    "path": "5fb351965e6c2bfcf291364009e4795dba0de65cd1a1cd940707621fc17f3700,c61fca8ae4d4a6c9cd882dda3ab85c9972a0bc967771f5c81eb162415bf396c9,17f5646b474ef325f8f14b1dbb77e2b3b927cce5be66d779b548b89b0d38559c,ce636718f1e94640da9a4baa222a87ddccccbc23b8de8ac29e8179668c2e5f74,e9f47aeeb621860b4758edb44e229551af79539e48e14618f304aa1e30a3b7ac",
+    "root": "e9f47aeeb621860b4758edb44e229551af79539e48e14618f304aa1e30a3b7ac",
+    "size": 13
+   },
+   "command": "merkle-inclusion",
+   "expect": {},
+   "expect_valid": false,
+   "id": "merkle-inclusion-extra-node",
+   "note": ""
+  },
+  {
+   "args": {
+    "index": 13,
+    "leaf": "merkle/leaf_12.bin",
+    "path": "",
+    "root": "e9f47aeeb621860b4758edb44e229551af79539e48e14618f304aa1e30a3b7ac",
+    "size": 13
+   },
+   "command": "merkle-inclusion",
+   "expect": {},
+   "expect_valid": false,
+   "id": "merkle-inclusion-index-ge-size",
+   "note": ""
+  },
+  {
+   "args": {
+    "first": 1,
+    "first_root": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+    "path": "205022e3428b7c8276cf247b36e4e512db5651e5cb3472c253d9ee893a8ac750,37827433703ef257b7350113a6229c763ca841d628fb9f38f6da1b7cc752bac2,2f4ec503cc298e623b48fa21c126b2824ee41f1efabf8f45b933f523164740c9,ce636718f1e94640da9a4baa222a87ddccccbc23b8de8ac29e8179668c2e5f74",
+    "second": 13,
+    "second_root": "e9f47aeeb621860b4758edb44e229551af79539e48e14618f304aa1e30a3b7ac"
+   },
+   "command": "merkle-consistency",
+   "expect": {},
+   "expect_valid": true,
+   "id": "merkle-consistency-1-13",
+   "note": ""
+  },
+  {
+   "args": {
+    "first": 4,
+    "first_root": "17f5646b474ef325f8f14b1dbb77e2b3b927cce5be66d779b548b89b0d38559c",
+    "path": "2f4ec503cc298e623b48fa21c126b2824ee41f1efabf8f45b933f523164740c9,ce636718f1e94640da9a4baa222a87ddccccbc23b8de8ac29e8179668c2e5f74",
+    "second": 13,
+    "second_root": "e9f47aeeb621860b4758edb44e229551af79539e48e14618f304aa1e30a3b7ac"
+   },
+   "command": "merkle-consistency",
+   "expect": {},
+   "expect_valid": true,
+   "id": "merkle-consistency-4-13",
+   "note": ""
+  },
+  {
+   "args": {
+    "first": 7,
+    "first_root": "bbda348ea72f9a583676a54e1483f61bb73470721890f2b4355c073c58b6de76",
+    "path": "aecc5a031d8db5657b25840749810705c31cb2028b3fd8d2463ba006e8969b82,f0207d8f4922fa909f85d41c2de83e8fdffa3e60b1f140a4f6cec70b813563e0,e2df9730668736b92f164e23caa616f55bed1e1af32357d3a41c42571f836da4,17f5646b474ef325f8f14b1dbb77e2b3b927cce5be66d779b548b89b0d38559c,ce636718f1e94640da9a4baa222a87ddccccbc23b8de8ac29e8179668c2e5f74",
+    "second": 13,
+    "second_root": "e9f47aeeb621860b4758edb44e229551af79539e48e14618f304aa1e30a3b7ac"
+   },
+   "command": "merkle-consistency",
+   "expect": {},
+   "expect_valid": true,
+   "id": "merkle-consistency-7-13",
+   "note": ""
+  },
+  {
+   "args": {
+    "first": 12,
+    "first_root": "21284ccca48c43d1bcb3ce76e20d6b71e86052aed35dbb25f4a7492f2bb07301",
+    "path": "6ad6d666c6905fba7467e3c5864e115b25394a36f7fac1adf4a161d4bd30f0b8,c757a886c815e702f52decaad3fb0d4810bfec08e914aa62f6b5a7a058e4de55,5c52ca436d13343e9dd31c584f9e041084a2a3a3ff95b220f7bc0e96fa27321d",
+    "second": 13,
+    "second_root": "e9f47aeeb621860b4758edb44e229551af79539e48e14618f304aa1e30a3b7ac"
+   },
+   "command": "merkle-consistency",
+   "expect": {},
+   "expect_valid": true,
+   "id": "merkle-consistency-12-13",
+   "note": ""
+  },
+  {
+   "args": {
+    "first": 7,
+    "first_root": "bbda348ea72f9a583676a54e1483f61bb73470721890f2b4355c073c58b6de76",
+    "path": "0000000000000000000000000000000000000000000000000000000000000000,f0207d8f4922fa909f85d41c2de83e8fdffa3e60b1f140a4f6cec70b813563e0,e2df9730668736b92f164e23caa616f55bed1e1af32357d3a41c42571f836da4,17f5646b474ef325f8f14b1dbb77e2b3b927cce5be66d779b548b89b0d38559c,ce636718f1e94640da9a4baa222a87ddccccbc23b8de8ac29e8179668c2e5f74",
+    "second": 13,
+    "second_root": "e9f47aeeb621860b4758edb44e229551af79539e48e14618f304aa1e30a3b7ac"
+   },
+   "command": "merkle-consistency",
+   "expect": {},
+   "expect_valid": false,
+   "id": "merkle-consistency-tampered",
+   "note": ""
+  },
+  {
+   "args": {
+    "first": 4,
+    "first_root": "17f5646b474ef325f8f14b1dbb77e2b3b927cce5be66d779b548b89b0d38559c",
+    "path": "",
+    "second": 13,
+    "second_root": "e9f47aeeb621860b4758edb44e229551af79539e48e14618f304aa1e30a3b7ac"
+   },
+   "command": "merkle-consistency",
+   "expect": {},
+   "expect_valid": false,
+   "id": "merkle-consistency-empty-path",
+   "note": "RFC 9162 2.1.4.2 step 1"
+  },
+  {
+   "args": {
+    "first": 0,
+    "first_root": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "path": "",
+    "second": 13,
+    "second_root": "e9f47aeeb621860b4758edb44e229551af79539e48e14618f304aa1e30a3b7ac"
+   },
+   "command": "merkle-consistency",
+   "expect": {},
+   "expect_valid": false,
+   "id": "merkle-consistency-first-zero",
+   "note": "defined for 0 < m"
+  },
+  {
+   "args": {
+    "first": 13,
+    "first_root": "e9f47aeeb621860b4758edb44e229551af79539e48e14618f304aa1e30a3b7ac",
+    "path": "",
+    "second": 13,
+    "second_root": "e9f47aeeb621860b4758edb44e229551af79539e48e14618f304aa1e30a3b7ac"
+   },
+   "command": "merkle-consistency",
+   "expect": {},
+   "expect_valid": true,
+   "id": "merkle-consistency-equal-sizes",
+   "note": ""
+  },
+  {
+   "args": {
+    "file": "jcs/numbers.json"
+   },
+   "command": "jcs",
+   "expect": {
+    "canonical": "{\"a\":1e+21,\"b\":100000000000000000000,\"c\":1e-7,\"d\":0.000001,\"e\":0,\"f\":0.30000000000000004,\"g\":123456789012345,\"h\":5e-324,\"i\":1.7976931348623157e+308,\"j\":-12.5,\"k\":100,\"l\":9007199254740991}"
+   },
+   "expect_valid": true,
+   "id": "jcs-numbers",
+   "note": "expected output from Node.js v22.23.5"
+  },
+  {
+   "args": {
+    "file": "jcs/strings.json"
+   },
+   "command": "jcs",
+   "expect": {
+    "canonical": "{\"bs\":\"\\\\\",\"ctl\":\"\\u0001\\u001f\",\"emoji\":\"\ud83d\ude00\",\"euro\":\"\u20ac\",\"ls\":\"\u2028\u2029\",\"nl\":\"x\\ny\",\"quote\":\"say \\\"hi\\\"\",\"solidus\":\"a/b\",\"tab\":\"a\\tb\"}"
+   },
+   "expect_valid": true,
+   "id": "jcs-strings",
+   "note": "expected output from Node.js v22.23.5"
+  },
+  {
+   "args": {
+    "file": "jcs/key_order.json"
+   },
+   "command": "jcs",
+   "expect": {
+    "canonical": "{\"A\":5,\"a\":7,\"aa\":6,\"z\":4,\"\u0080\":8,\"\u00e9\":3,\"\ud83d\ude00\":2,\"\ufb33\":1}"
+   },
+   "expect_valid": true,
+   "id": "jcs-key_order",
+   "note": "expected output from Node.js v22.23.5"
+  },
+  {
+   "args": {
+    "file": "jcs/nested.json"
+   },
+   "command": "jcs",
+   "expect": {
+    "canonical": "{\"a\":{\"x\":{},\"y\":[]},\"m\":\"text\",\"z\":[3,{\"a\":null,\"b\":true}]}"
+   },
+   "expect_valid": true,
+   "id": "jcs-nested",
+   "note": "expected output from Node.js v22.23.5"
+  },
+  {
+   "args": {
+    "file": "jcs/duplicate_key.json"
+   },
+   "command": "jcs",
+   "expect": {},
+   "expect_valid": false,
+   "id": "jcs-duplicate-key",
+   "note": "I-JSON: unique member names"
+  },
+  {
+   "args": {
+    "file": "jcs/big_integer.json"
+   },
+   "command": "jcs",
+   "expect": {},
+   "expect_valid": false,
+   "id": "jcs-big-integer",
+   "note": "outside +-(2**53-1)"
+  },
+  {
+   "args": {
+    "file": "jcs/lone_surrogate.json"
+   },
+   "command": "jcs",
+   "expect": {},
+   "expect_valid": false,
+   "id": "jcs-lone-surrogate",
+   "note": "I-JSON: no lone surrogates"
+  },
+  {
+   "args": {
+    "file": "jcs/nan.json"
+   },
+   "command": "jcs",
+   "expect": {},
+   "expect_valid": false,
+   "id": "jcs-nan",
+   "note": ""
+  },
+  {
+   "args": {
+    "file": "cose/ed25519_tagged.cbor",
+    "key": "keys/ed25519.pub.pem"
+   },
+   "command": "cose-verify",
+   "expect": {
+    "alg": -8
+   },
+   "expect_valid": true,
+   "id": "cose-ed25519-tagged",
+   "note": ""
+  },
+  {
+   "args": {
+    "file": "cose/ed25519_untagged_alg19.cbor",
+    "key": "keys/ed25519.pub.hex"
+   },
+   "command": "cose-verify",
+   "expect": {
+    "alg": -19
+   },
+   "expect_valid": true,
+   "id": "cose-ed25519-untagged-alg-19",
+   "note": ""
+  },
+  {
+   "args": {
+    "file": "cose/es256.cbor",
+    "key": "keys/p256.pub.pem"
+   },
+   "command": "cose-verify",
+   "expect": {
+    "alg": -7
+   },
+   "expect_valid": true,
+   "id": "cose-es256",
+   "note": ""
+  },
+  {
+   "args": {
+    "file": "cose/ed25519_detached.cbor",
+    "key": "keys/ed25519.pub.pem",
+    "payload": "cose/payload.json"
+   },
+   "command": "cose-verify",
+   "expect": {},
+   "expect_valid": true,
+   "id": "cose-ed25519-detached",
+   "note": ""
+  },
+  {
+   "args": {
+    "aad": "0102",
+    "file": "cose/ed25519_aad.cbor",
+    "key": "keys/ed25519.pub.pem"
+   },
+   "command": "cose-verify",
+   "expect": {},
+   "expect_valid": true,
+   "id": "cose-ed25519-external-aad",
+   "note": ""
+  },
+  {
+   "args": {
+    "file": "cose/ed25519_aad.cbor",
+    "key": "keys/ed25519.pub.pem"
+   },
+   "command": "cose-verify",
+   "expect": {},
+   "expect_valid": false,
+   "id": "cose-ed25519-missing-aad",
+   "note": "signed with external_aad 0102, verified without"
+  },
+  {
+   "args": {
+    "file": "cose/ed25519_tampered.cbor",
+    "key": "keys/ed25519.pub.pem"
+   },
+   "command": "cose-verify",
+   "expect": {},
+   "expect_valid": false,
+   "id": "cose-tampered-payload",
+   "note": ""
+  },
+  {
+   "args": {
+    "file": "cose/ed25519_tagged.cbor",
+    "key": "keys/other_ed25519.pub.hex"
+   },
+   "command": "cose-verify",
+   "expect": {},
+   "expect_valid": false,
+   "id": "cose-wrong-key",
+   "note": ""
+  },
+  {
+   "args": {
+    "file": "cose/es256.cbor",
+    "key": "keys/ed25519.pub.pem"
+   },
+   "command": "cose-verify",
+   "expect": {},
+   "expect_valid": false,
+   "id": "cose-alg-key-mismatch",
+   "note": ""
+  },
+  {
+   "args": {
+    "file": "cose/ed25519_crit.cbor",
+    "key": "keys/ed25519.pub.pem"
+   },
+   "command": "cose-verify",
+   "expect": {},
+   "expect_valid": false,
+   "id": "cose-crit-unknown",
+   "note": "crit names a label the verifier does not understand"
+  },
+  {
+   "args": {
+    "file": "cose/ed25519_kid_int.cbor",
+    "key": "keys/ed25519.pub.pem"
+   },
+   "command": "cose-verify",
+   "expect": {},
+   "expect_valid": false,
+   "id": "cose-kid-int",
+   "note": "kid (label 4) is an int, not a bstr: a report, not an AttributeError"
+  },
+  {
+   "args": {
+    "file": "cose/ed25519_label_true.cbor",
+    "key": "keys/ed25519.pub.pem"
+   },
+   "command": "cose-verify",
+   "expect": {},
+   "expect_valid": false,
+   "id": "cose-label-true",
+   "note": "validly signed, but the protected alg sits under label true instead of 1; a Python dict lookup would confuse them"
+  },
+  {
+   "args": {
+    "file": "cose/ed25519_trailing.cbor",
+    "key": "keys/ed25519.pub.pem"
+   },
+   "command": "cose-verify",
+   "expect": {},
+   "expect_valid": false,
+   "id": "cose-trailing-byte",
+   "note": ""
+  },
+  {
+   "args": {
+    "artifacts": "dsse/artifacts",
+    "file": "dsse/intoto_ed25519.json",
+    "key": [
+     "keys/ed25519.pub.pem"
+    ],
+    "threshold": 1
+   },
+   "command": "dsse-verify",
+   "expect": {},
+   "expect_valid": true,
+   "id": "dsse-intoto-ed25519",
+   "note": ""
+  },
+  {
+   "args": {
+    "artifacts": "dsse/artifacts",
+    "file": "dsse/intoto_p256.json",
+    "key": [
+     "keys/p256.pub.pem"
+    ],
+    "threshold": 1
+   },
+   "command": "dsse-verify",
+   "expect": {},
+   "expect_valid": true,
+   "id": "dsse-intoto-p256-der",
+   "note": ""
+  },
+  {
+   "args": {
+    "artifacts": "dsse/artifacts",
+    "file": "dsse/intoto_two_signers.json",
+    "key": [
+     "keys/ed25519.pub.pem",
+     "keys/p256.pub.pem"
+    ],
+    "threshold": 2
+   },
+   "command": "dsse-verify",
+   "expect": {
+    "valid_signatures": 2
+   },
+   "expect_valid": true,
+   "id": "dsse-threshold-2-of-2",
+   "note": ""
+  },
+  {
+   "args": {
+    "artifacts": null,
+    "file": "dsse/intoto_ed25519.json",
+    "key": [
+     "keys/ed25519.pub.pem",
+     "keys/p256.pub.pem"
+    ],
+    "threshold": 2
+   },
+   "command": "dsse-verify",
+   "expect": {},
+   "expect_valid": false,
+   "id": "dsse-threshold-2-one-signer",
+   "note": ""
+  },
+  {
+   "args": {
+    "artifacts": "dsse/artifacts_tampered",
+    "file": "dsse/intoto_ed25519.json",
+    "key": [
+     "keys/ed25519.pub.pem"
+    ],
+    "threshold": 1
+   },
+   "command": "dsse-verify",
+   "expect": {},
+   "expect_valid": false,
+   "id": "dsse-artifact-modified",
+   "note": "one artifact byte flipped"
+  },
+  {
+   "args": {
+    "artifacts": null,
+    "file": "dsse/intoto_type_changed.json",
+    "key": [
+     "keys/ed25519.pub.pem"
+    ],
+    "threshold": 1
+   },
+   "command": "dsse-verify",
+   "expect": {},
+   "expect_valid": false,
+   "id": "dsse-payloadtype-changed",
+   "note": "PAE binds the payload type"
+  },
+  {
+   "args": {
+    "artifacts": null,
+    "file": "dsse/intoto_ed25519.json",
+    "key": [
+     "keys/other_ed25519.pub.hex"
+    ],
+    "threshold": 1
+   },
+   "command": "dsse-verify",
+   "expect": {},
+   "expect_valid": false,
+   "id": "dsse-wrong-key",
+   "note": ""
+  },
+  {
+   "args": {
+    "artifacts": "dsse/artifacts",
+    "file": "dsse/intoto_path_escape.json",
+    "key": [
+     "keys/ed25519.pub.pem"
+    ],
+    "threshold": 1
+   },
+   "command": "dsse-verify",
+   "expect": {},
+   "expect_valid": false,
+   "id": "dsse-subject-path-escape",
+   "note": "signed statement whose subject name leaves the artifact directory"
+  },
+  {
+   "args": {
+    "artifacts": null,
+    "file": "dsse/intoto_ed25519.json",
+    "key": [
+     "keys/other_ed25519.pub.hex"
+    ],
+    "threshold": 0
+   },
+   "command": "dsse-verify",
+   "expect": {},
+   "expect_valid": false,
+   "id": "dsse-threshold-0",
+   "note": "threshold 0 would accept an envelope without any valid signature"
+  },
+  {
+   "args": {
+    "artifacts": null,
+    "file": "dsse/intoto_base64_junk.json",
+    "key": [
+     "keys/ed25519.pub.pem"
+    ],
+    "threshold": 1
+   },
+   "command": "dsse-verify",
+   "expect": {},
+   "expect_valid": false,
+   "id": "dsse-base64-foreign-char",
+   "note": "'!' inside the payload base64; a lenient decoder skips it"
+  },
+  {
+   "args": {
+    "artifacts": "dsse/artifacts",
+    "file": "dsse/intoto_urlsafe.json",
+    "key": [
+     "keys/ed25519.pub.pem"
+    ],
+    "threshold": 1
+   },
+   "command": "dsse-verify",
+   "expect": {},
+   "expect_valid": true,
+   "id": "dsse-urlsafe-unpadded",
+   "note": "URL-safe base64 without padding (DSSE: MUST accept)"
+  },
+  {
+   "args": {
+    "artifacts": null,
+    "file": "dsse/intoto_unnamed_subject.json",
+    "key": [
+     "keys/ed25519.pub.pem"
+    ],
+    "threshold": 1
+   },
+   "command": "dsse-verify",
+   "expect": {},
+   "expect_valid": true,
+   "id": "dsse-subject-without-name",
+   "note": "in-toto Statement v1: subject name is optional"
+  },
+  {
+   "args": {
+    "artifacts": null,
+    "file": "dsse/intoto_unnamed_subject.json",
+    "key": [
+     "keys/ed25519.pub.pem"
+    ],
+    "require_subject_names": true,
+    "threshold": 1
+   },
+   "command": "dsse-verify",
+   "expect": {},
+   "expect_valid": false,
+   "id": "dsse-subject-without-name-required",
+   "note": "--require-subject-names makes the name mandatory"
+  },
+  {
+   "args": {
+    "artifacts": null,
+    "file": "dsse/intoto_empty_name.json",
+    "key": [
+     "keys/ed25519.pub.pem"
+    ],
+    "threshold": 1
+   },
+   "command": "dsse-verify",
+   "expect": {},
+   "expect_valid": false,
+   "id": "dsse-subject-empty-name",
+   "note": "a subject name, when present, must be a non-empty string"
+  },
+  {
+   "args": {
+    "file": "jcs/lone_surrogate_key.json"
+   },
+   "command": "jcs",
+   "expect": {},
+   "expect_valid": false,
+   "id": "jcs-lone-surrogate-key",
+   "note": "lone surrogate in a member name: JCSError before the UTF-16 sort, not UnicodeEncodeError"
+  },
+  {
+   "args": {
+    "index": 5,
+    "leaf": "merkle/leaf_05.bin",
+    "path": "5fb351965e6c2bfcf291364009e4795dba0de65cd1a1cd940707621fc17f37,c61fca8ae4d4a6c9cd882dda3ab85c9972a0bc967771f5c81eb162415bf396c9,17f5646b474ef325f8f14b1dbb77e2b3b927cce5be66d779b548b89b0d38559c,ce636718f1e94640da9a4baa222a87ddccccbc23b8de8ac29e8179668c2e5f74",
+    "root": "e9f47aeeb621860b4758edb44e229551af79539e48e14618f304aa1e30a3b7ac",
+    "size": 13
+   },
+   "command": "merkle-inclusion",
+   "expect": {},
+   "expect_valid": false,
+   "id": "merkle-inclusion-short-node",
+   "note": "first path node 31 bytes"
+  },
+  {
+   "args": {
+    "index": 5,
+    "leaf": "merkle/leaf_05.bin",
+    "path": "5fb351965e6c2bfcf291364009e4795dba0de65cd1a1cd940707621fc17f3700,c61fca8ae4d4a6c9cd882dda3ab85c9972a0bc967771f5c81eb162415bf396c9,17f5646b474ef325f8f14b1dbb77e2b3b927cce5be66d779b548b89b0d38559c,ce636718f1e94640da9a4baa222a87ddccccbc23b8de8ac29e8179668c2e5f74",
+    "root": "zzf47aeeb621860b4758edb44e229551af79539e48e14618f304aa1e30a3b7ac",
+    "size": 13
+   },
+   "command": "merkle-inclusion",
+   "expect": {},
+   "expect_valid": false,
+   "id": "merkle-inclusion-bad-hex-root",
+   "note": "root is not hex"
+  },
+  {
+   "args": {
+    "index": -1,
+    "leaf": "merkle/leaf_03.bin",
+    "path": "74420d040c619215aaad27df787dfb5731fc5cbeae595e375554c480168a5347,efaa62cf64e3b5ea250af113283cd7ed18a27fce806196bb1ceb0ce243b91ce0",
+    "root": "17f5646b474ef325f8f14b1dbb77e2b3b927cce5be66d779b548b89b0d38559c",
+    "size": 4
+   },
+   "command": "merkle-inclusion",
+   "expect": {},
+   "expect_valid": false,
+   "id": "merkle-inclusion-negative-index",
+   "note": "index -1 with the proof of the last leaf of a 4-leaf tree: the unguarded loop treats -1 like 3"
+  },
+  {
+   "args": {
+    "file": "note/checkpoint_log.txt",
+    "key": [
+     "example.org/log+51f54196+AVrDeOveV22gxmppeoiKXFYmzzi2pGjDUH+LQn8DhOTQ"
+    ]
+   },
+   "command": "note-verify",
+   "expect": {
+    "tree_size": 13
+   },
+   "expect_valid": true,
+   "id": "note-log-ed25519",
+   "note": "Ed25519 log signature (type 0x01), the sum.golang.org format"
+  },
+  {
+   "args": {
+    "file": "note/checkpoint_witnessed.txt",
+    "key": [
+     "example.org/log+51f54196+AVrDeOveV22gxmppeoiKXFYmzzi2pGjDUH+LQn8DhOTQ",
+     "witness.example/ed25519+e7f073c4+BKgUuWkdHwr40K80Uyi2aSREG2ghFHuvsd9+dlVGmFxF",
+     "witness.example/ml-dsa-44+f355d477+BuzowEQbZofnEZmbP3xP9CC80MzeVCfnj3Ba05cqvK4twg4oqLnMCfc7L3nyhbTzloylOlSn3hHYtAp4PHnYzA+gMhV0TEosvYcE5XrkqalI8DznM9Oxqptv4RT5HJ1saTnh/igR50zAOqZPN3RHmD9ZKQNSFPR7Fgz83xiXF3Gzh3v275m7tnBUgFseFkEhzC//G26ciaV5i9+HuHpkZMJUF1+kAL01YJY65UX+l32jH/nZdoIfCmrdY3Oi8uPOkXZq/SKPaaWzrvUMx5N7t57SS1LCWkrWjv+t+Cd5abFMlhPQMfW9VSg4xr92ecR2KFzSCHUDjqZ2vLD2LdoafwOdpa5ML7GVZE7kq6yzQ3F8vBq7eRsmN1ddEIq+y40uzWKSuMMcngGctxtWLP8r9e60+cahMdtCZXmGQmccgq5aTnUVtyk4dwmW9qpTBaPYF9IB4dIQnKwtIFzNOCWCcxGrcXldk/gCUpIO1Jk8oBQPsA8yx0cbbhQVWQU07enk8a8/V/xy1MSqxgREgGeFFObH417c9ul6noCOCe645ojhJBMaYZuaT7uB/iaDKmrffSHkb+cMw0TORwnL+Cq4glJCz1qOP4Fy/WpoJKzheF7/xvY1VawSIpVdoYslRyAUvTyvJ8D5fXP5PJq5KtJR9KvxyGWsqidOalZNzb5TER58wQtGzMlF6yYQtpEBr1rUx7FBrS6qWjg4L35Nw2vuiygh5v+vM2jGU61KBZm6AsVl60JS6DKFf1i4JAi+YcsPp+s1DjrpL0mIfgE8gvJbjlsUYdCMFomEvKcWM3fRPUJ/x3gx23+v7BJQGy52KKYUUMeb3wB5FpNvVz/8+H1Ojh1bOW5p4HL7racRZV5JAiSOhrI/K7xmFiA0nmy3WqeiHlOh8u5LfzRGrB7YyyHXe/c4YF3YLBA+UGCd+mtyIuMKJFd0tlp1bqedEipM4kwOodKhpsdq7Bx2mLSacBsDySnfCygEiNKoLOCLsrpCSY+xdx2sELwSvpsDjk8j9RsPwT7lljk5D/pMLEBGHMEgnzj/r0mfaPPeDm2sTpT3uDjELEQTNp2OA8usv1FDENos5MKeMjifQi4O9qeFV53EprCa05DkaeXqAsqUNaaKfPlTQctt5T4eHhxM1KspmO4HW01du5IUq2e04OZai14AwQHnuodO13RocmlzHuPH6bw1ps3FqKQl8Day8iR80ypQmjbmUO106Gyp1LRnaUROqkirSeOJPJ12KcPq1uewoRn4piWKIDX3Px+hctaI7xjRZJqrEYqgvEbb0zGU0ZRIpNlfN6H9JXTQmMqbshBnzJAWoacCLd7p5VLDagdOukGX6gGpPHvj+tG8WZrImc2Ce16TtLh4kxuZ6SMKqdGhbv0RWYhmK7x9UHlTFDWg08ih5pob2rvEQ4YG+48LkJFjUSChsfooVzwSlN7JpIOllTxthv0zwUaP/0n0mIXuIMW7+5EbzJek5MDA/NGi4gWzMO3N5GWqC15Z662oAfnLsmVHaUDh4TUp8FbWFr7zs/GaC+MZryERSM61cdWzT/1S9XcMndEbfS0YL4+qRdqLcACr6OWix2wa0wolqpOmiR1wM6PZPV5o64sqSYB1IFugSaKpr4YNFW1oIdQAostTMppIpn9KUaBhBzp9z+AsVy6d1RUagtweHU+9zXaPzRn9il+/DJJho2u4m8U3ntth1nHJLVM0blVgPhx89kxWHQQWIg7gwURCYQxP60A44pZvfoc="
+    ],
+    "threshold": 3
+   },
+   "command": "note-verify",
+   "expect": {
+    "verified": 3
+   },
+   "expect_valid": true,
+   "id": "note-witnessed-3-of-3",
+   "note": "log signature + Ed25519 cosignature (0x04) + ML-DSA-44 cosignature (0x06)"
+  },
+  {
+   "args": {
+    "cosigner": [
+     "witness.example/ed25519=keys/witness_ed25519.pub.hex",
+     "witness.example/ml-dsa-44=keys/witness_mldsa44.pub.pem"
+    ],
+    "file": "note/checkpoint_witnessed.txt",
+    "key": [
+     "example.org/log+51f54196+AVrDeOveV22gxmppeoiKXFYmzzi2pGjDUH+LQn8DhOTQ"
+    ],
+    "threshold": 3
+   },
+   "command": "note-verify",
+   "expect": {
+    "verified": 3
+   },
+   "expect_valid": true,
+   "id": "note-cosigners-from-spki",
+   "note": "cosigner keys given as hex / ML-DSA-44 SPKI PEM"
+  },
+  {
+   "args": {
+    "file": "note/checkpoint_witnessed.txt",
+    "key": [
+     "witness.example/ml-dsa-44+f355d477+BuzowEQbZofnEZmbP3xP9CC80MzeVCfnj3Ba05cqvK4twg4oqLnMCfc7L3nyhbTzloylOlSn3hHYtAp4PHnYzA+gMhV0TEosvYcE5XrkqalI8DznM9Oxqptv4RT5HJ1saTnh/igR50zAOqZPN3RHmD9ZKQNSFPR7Fgz83xiXF3Gzh3v275m7tnBUgFseFkEhzC//G26ciaV5i9+HuHpkZMJUF1+kAL01YJY65UX+l32jH/nZdoIfCmrdY3Oi8uPOkXZq/SKPaaWzrvUMx5N7t57SS1LCWkrWjv+t+Cd5abFMlhPQMfW9VSg4xr92ecR2KFzSCHUDjqZ2vLD2LdoafwOdpa5ML7GVZE7kq6yzQ3F8vBq7eRsmN1ddEIq+y40uzWKSuMMcngGctxtWLP8r9e60+cahMdtCZXmGQmccgq5aTnUVtyk4dwmW9qpTBaPYF9IB4dIQnKwtIFzNOCWCcxGrcXldk/gCUpIO1Jk8oBQPsA8yx0cbbhQVWQU07enk8a8/V/xy1MSqxgREgGeFFObH417c9ul6noCOCe645ojhJBMaYZuaT7uB/iaDKmrffSHkb+cMw0TORwnL+Cq4glJCz1qOP4Fy/WpoJKzheF7/xvY1VawSIpVdoYslRyAUvTyvJ8D5fXP5PJq5KtJR9KvxyGWsqidOalZNzb5TER58wQtGzMlF6yYQtpEBr1rUx7FBrS6qWjg4L35Nw2vuiygh5v+vM2jGU61KBZm6AsVl60JS6DKFf1i4JAi+YcsPp+s1DjrpL0mIfgE8gvJbjlsUYdCMFomEvKcWM3fRPUJ/x3gx23+v7BJQGy52KKYUUMeb3wB5FpNvVz/8+H1Ojh1bOW5p4HL7racRZV5JAiSOhrI/K7xmFiA0nmy3WqeiHlOh8u5LfzRGrB7YyyHXe/c4YF3YLBA+UGCd+mtyIuMKJFd0tlp1bqedEipM4kwOodKhpsdq7Bx2mLSacBsDySnfCygEiNKoLOCLsrpCSY+xdx2sELwSvpsDjk8j9RsPwT7lljk5D/pMLEBGHMEgnzj/r0mfaPPeDm2sTpT3uDjELEQTNp2OA8usv1FDENos5MKeMjifQi4O9qeFV53EprCa05DkaeXqAsqUNaaKfPlTQctt5T4eHhxM1KspmO4HW01du5IUq2e04OZai14AwQHnuodO13RocmlzHuPH6bw1ps3FqKQl8Day8iR80ypQmjbmUO106Gyp1LRnaUROqkirSeOJPJ12KcPq1uewoRn4piWKIDX3Px+hctaI7xjRZJqrEYqgvEbb0zGU0ZRIpNlfN6H9JXTQmMqbshBnzJAWoacCLd7p5VLDagdOukGX6gGpPHvj+tG8WZrImc2Ce16TtLh4kxuZ6SMKqdGhbv0RWYhmK7x9UHlTFDWg08ih5pob2rvEQ4YG+48LkJFjUSChsfooVzwSlN7JpIOllTxthv0zwUaP/0n0mIXuIMW7+5EbzJek5MDA/NGi4gWzMO3N5GWqC15Z662oAfnLsmVHaUDh4TUp8FbWFr7zs/GaC+MZryERSM61cdWzT/1S9XcMndEbfS0YL4+qRdqLcACr6OWix2wa0wolqpOmiR1wM6PZPV5o64sqSYB1IFugSaKpr4YNFW1oIdQAostTMppIpn9KUaBhBzp9z+AsVy6d1RUagtweHU+9zXaPzRn9il+/DJJho2u4m8U3ntth1nHJLVM0blVgPhx89kxWHQQWIg7gwURCYQxP60A44pZvfoc="
+    ]
+   },
+   "command": "note-verify",
+   "expect": {
+    "unknown_signatures": 2
+   },
+   "expect_valid": true,
+   "id": "note-only-pq-cosigner",
+   "note": "signatures from keys the verifier does not know are ignored"
+  },
+  {
+   "args": {
+    "file": "note/checkpoint_witnessed.txt",
+    "inclusion_path": "5fb351965e6c2bfcf291364009e4795dba0de65cd1a1cd940707621fc17f3700,c61fca8ae4d4a6c9cd882dda3ab85c9972a0bc967771f5c81eb162415bf396c9,17f5646b474ef325f8f14b1dbb77e2b3b927cce5be66d779b548b89b0d38559c,ce636718f1e94640da9a4baa222a87ddccccbc23b8de8ac29e8179668c2e5f74",
+    "index": 5,
+    "key": [
+     "example.org/log+51f54196+AVrDeOveV22gxmppeoiKXFYmzzi2pGjDUH+LQn8DhOTQ",
+     "witness.example/ml-dsa-44+f355d477+BuzowEQbZofnEZmbP3xP9CC80MzeVCfnj3Ba05cqvK4twg4oqLnMCfc7L3nyhbTzloylOlSn3hHYtAp4PHnYzA+gMhV0TEosvYcE5XrkqalI8DznM9Oxqptv4RT5HJ1saTnh/igR50zAOqZPN3RHmD9ZKQNSFPR7Fgz83xiXF3Gzh3v275m7tnBUgFseFkEhzC//G26ciaV5i9+HuHpkZMJUF1+kAL01YJY65UX+l32jH/nZdoIfCmrdY3Oi8uPOkXZq/SKPaaWzrvUMx5N7t57SS1LCWkrWjv+t+Cd5abFMlhPQMfW9VSg4xr92ecR2KFzSCHUDjqZ2vLD2LdoafwOdpa5ML7GVZE7kq6yzQ3F8vBq7eRsmN1ddEIq+y40uzWKSuMMcngGctxtWLP8r9e60+cahMdtCZXmGQmccgq5aTnUVtyk4dwmW9qpTBaPYF9IB4dIQnKwtIFzNOCWCcxGrcXldk/gCUpIO1Jk8oBQPsA8yx0cbbhQVWQU07enk8a8/V/xy1MSqxgREgGeFFObH417c9ul6noCOCe645ojhJBMaYZuaT7uB/iaDKmrffSHkb+cMw0TORwnL+Cq4glJCz1qOP4Fy/WpoJKzheF7/xvY1VawSIpVdoYslRyAUvTyvJ8D5fXP5PJq5KtJR9KvxyGWsqidOalZNzb5TER58wQtGzMlF6yYQtpEBr1rUx7FBrS6qWjg4L35Nw2vuiygh5v+vM2jGU61KBZm6AsVl60JS6DKFf1i4JAi+YcsPp+s1DjrpL0mIfgE8gvJbjlsUYdCMFomEvKcWM3fRPUJ/x3gx23+v7BJQGy52KKYUUMeb3wB5FpNvVz/8+H1Ojh1bOW5p4HL7racRZV5JAiSOhrI/K7xmFiA0nmy3WqeiHlOh8u5LfzRGrB7YyyHXe/c4YF3YLBA+UGCd+mtyIuMKJFd0tlp1bqedEipM4kwOodKhpsdq7Bx2mLSacBsDySnfCygEiNKoLOCLsrpCSY+xdx2sELwSvpsDjk8j9RsPwT7lljk5D/pMLEBGHMEgnzj/r0mfaPPeDm2sTpT3uDjELEQTNp2OA8usv1FDENos5MKeMjifQi4O9qeFV53EprCa05DkaeXqAsqUNaaKfPlTQctt5T4eHhxM1KspmO4HW01du5IUq2e04OZai14AwQHnuodO13RocmlzHuPH6bw1ps3FqKQl8Day8iR80ypQmjbmUO106Gyp1LRnaUROqkirSeOJPJ12KcPq1uewoRn4piWKIDX3Px+hctaI7xjRZJqrEYqgvEbb0zGU0ZRIpNlfN6H9JXTQmMqbshBnzJAWoacCLd7p5VLDagdOukGX6gGpPHvj+tG8WZrImc2Ce16TtLh4kxuZ6SMKqdGhbv0RWYhmK7x9UHlTFDWg08ih5pob2rvEQ4YG+48LkJFjUSChsfooVzwSlN7JpIOllTxthv0zwUaP/0n0mIXuIMW7+5EbzJek5MDA/NGi4gWzMO3N5GWqC15Z662oAfnLsmVHaUDh4TUp8FbWFr7zs/GaC+MZryERSM61cdWzT/1S9XcMndEbfS0YL4+qRdqLcACr6OWix2wa0wolqpOmiR1wM6PZPV5o64sqSYB1IFugSaKpr4YNFW1oIdQAostTMppIpn9KUaBhBzp9z+AsVy6d1RUagtweHU+9zXaPzRn9il+/DJJho2u4m8U3ntth1nHJLVM0blVgPhx89kxWHQQWIg7gwURCYQxP60A44pZvfoc="
+    ],
+    "leaf": "merkle/leaf_05.bin",
+    "threshold": 2
+   },
+   "command": "note-verify",
+   "expect": {},
+   "expect_valid": true,
+   "id": "note-inclusion-bound",
+   "note": "RFC 9162 inclusion proof of leaf 5 against the cosigned root"
+  },
+  {
+   "args": {
+    "consistency_path": "aecc5a031d8db5657b25840749810705c31cb2028b3fd8d2463ba006e8969b82,f0207d8f4922fa909f85d41c2de83e8fdffa3e60b1f140a4f6cec70b813563e0,e2df9730668736b92f164e23caa616f55bed1e1af32357d3a41c42571f836da4,17f5646b474ef325f8f14b1dbb77e2b3b927cce5be66d779b548b89b0d38559c,ce636718f1e94640da9a4baa222a87ddccccbc23b8de8ac29e8179668c2e5f74",
+    "file": "note/checkpoint_witnessed.txt",
+    "key": [
+     "example.org/log+51f54196+AVrDeOveV22gxmppeoiKXFYmzzi2pGjDUH+LQn8DhOTQ"
+    ],
+    "old_root": "bbda348ea72f9a583676a54e1483f61bb73470721890f2b4355c073c58b6de76",
+    "old_size": 7
+   },
+   "command": "note-verify",
+   "expect": {},
+   "expect_valid": true,
+   "id": "note-consistency-bound",
+   "note": "RFC 9162 consistency proof 7 -> 13 against the cosigned root"
+  },
+  {
+   "args": {
+    "file": "note/checkpoint_witnessed.txt",
+    "inclusion_path": "5fb351965e6c2bfcf291364009e4795dba0de65cd1a1cd940707621fc17f3700,c61fca8ae4d4a6c9cd882dda3ab85c9972a0bc967771f5c81eb162415bf396c9,17f5646b474ef325f8f14b1dbb77e2b3b927cce5be66d779b548b89b0d38559c,ce636718f1e94640da9a4baa222a87ddccccbc23b8de8ac29e8179668c2e5f74",
+    "index": 5,
+    "key": [
+     "example.org/log+51f54196+AVrDeOveV22gxmppeoiKXFYmzzi2pGjDUH+LQn8DhOTQ"
+    ],
+    "leaf": "merkle/leaf_06.bin"
+   },
+   "command": "note-verify",
+   "expect": {},
+   "expect_valid": false,
+   "id": "note-inclusion-wrong-leaf",
+   "note": "leaf 6 with the proof of leaf 5"
+  },
+  {
+   "args": {
+    "file": "note/checkpoint_witnessed.txt",
+    "key": [
+     "example.org/log+51f54196+AVrDeOveV22gxmppeoiKXFYmzzi2pGjDUH+LQn8DhOTQ",
+     "witness.example/ed25519+e7f073c4+BKgUuWkdHwr40K80Uyi2aSREG2ghFHuvsd9+dlVGmFxF",
+     "witness.example/ml-dsa-44+f355d477+BuzowEQbZofnEZmbP3xP9CC80MzeVCfnj3Ba05cqvK4twg4oqLnMCfc7L3nyhbTzloylOlSn3hHYtAp4PHnYzA+gMhV0TEosvYcE5XrkqalI8DznM9Oxqptv4RT5HJ1saTnh/igR50zAOqZPN3RHmD9ZKQNSFPR7Fgz83xiXF3Gzh3v275m7tnBUgFseFkEhzC//G26ciaV5i9+HuHpkZMJUF1+kAL01YJY65UX+l32jH/nZdoIfCmrdY3Oi8uPOkXZq/SKPaaWzrvUMx5N7t57SS1LCWkrWjv+t+Cd5abFMlhPQMfW9VSg4xr92ecR2KFzSCHUDjqZ2vLD2LdoafwOdpa5ML7GVZE7kq6yzQ3F8vBq7eRsmN1ddEIq+y40uzWKSuMMcngGctxtWLP8r9e60+cahMdtCZXmGQmccgq5aTnUVtyk4dwmW9qpTBaPYF9IB4dIQnKwtIFzNOCWCcxGrcXldk/gCUpIO1Jk8oBQPsA8yx0cbbhQVWQU07enk8a8/V/xy1MSqxgREgGeFFObH417c9ul6noCOCe645ojhJBMaYZuaT7uB/iaDKmrffSHkb+cMw0TORwnL+Cq4glJCz1qOP4Fy/WpoJKzheF7/xvY1VawSIpVdoYslRyAUvTyvJ8D5fXP5PJq5KtJR9KvxyGWsqidOalZNzb5TER58wQtGzMlF6yYQtpEBr1rUx7FBrS6qWjg4L35Nw2vuiygh5v+vM2jGU61KBZm6AsVl60JS6DKFf1i4JAi+YcsPp+s1DjrpL0mIfgE8gvJbjlsUYdCMFomEvKcWM3fRPUJ/x3gx23+v7BJQGy52KKYUUMeb3wB5FpNvVz/8+H1Ojh1bOW5p4HL7racRZV5JAiSOhrI/K7xmFiA0nmy3WqeiHlOh8u5LfzRGrB7YyyHXe/c4YF3YLBA+UGCd+mtyIuMKJFd0tlp1bqedEipM4kwOodKhpsdq7Bx2mLSacBsDySnfCygEiNKoLOCLsrpCSY+xdx2sELwSvpsDjk8j9RsPwT7lljk5D/pMLEBGHMEgnzj/r0mfaPPeDm2sTpT3uDjELEQTNp2OA8usv1FDENos5MKeMjifQi4O9qeFV53EprCa05DkaeXqAsqUNaaKfPlTQctt5T4eHhxM1KspmO4HW01du5IUq2e04OZai14AwQHnuodO13RocmlzHuPH6bw1ps3FqKQl8Day8iR80ypQmjbmUO106Gyp1LRnaUROqkirSeOJPJ12KcPq1uewoRn4piWKIDX3Px+hctaI7xjRZJqrEYqgvEbb0zGU0ZRIpNlfN6H9JXTQmMqbshBnzJAWoacCLd7p5VLDagdOukGX6gGpPHvj+tG8WZrImc2Ce16TtLh4kxuZ6SMKqdGhbv0RWYhmK7x9UHlTFDWg08ih5pob2rvEQ4YG+48LkJFjUSChsfooVzwSlN7JpIOllTxthv0zwUaP/0n0mIXuIMW7+5EbzJek5MDA/NGi4gWzMO3N5GWqC15Z662oAfnLsmVHaUDh4TUp8FbWFr7zs/GaC+MZryERSM61cdWzT/1S9XcMndEbfS0YL4+qRdqLcACr6OWix2wa0wolqpOmiR1wM6PZPV5o64sqSYB1IFugSaKpr4YNFW1oIdQAostTMppIpn9KUaBhBzp9z+AsVy6d1RUagtweHU+9zXaPzRn9il+/DJJho2u4m8U3ntth1nHJLVM0blVgPhx89kxWHQQWIg7gwURCYQxP60A44pZvfoc="
+    ],
+    "threshold": 4
+   },
+   "command": "note-verify",
+   "expect": {},
+   "expect_valid": false,
+   "id": "note-threshold-not-met",
+   "note": ""
+  },
+  {
+   "args": {
+    "file": "note/checkpoint_witnessed.txt",
+    "key": [
+     "example.org/log+ea7ffe80+AQXSISlfvgFfeKbN8C0CxoLlcR34L2vKYff4G6O9l2Fa"
+    ]
+   },
+   "command": "note-verify",
+   "expect": {},
+   "expect_valid": false,
+   "id": "note-no-known-key",
+   "note": "same name, different key: the signature is unknown, so nothing verifies"
+  },
+  {
+   "args": {
+    "file": "note/checkpoint_root_swapped.txt",
+    "key": [
+     "witness.example/ml-dsa-44+f355d477+BuzowEQbZofnEZmbP3xP9CC80MzeVCfnj3Ba05cqvK4twg4oqLnMCfc7L3nyhbTzloylOlSn3hHYtAp4PHnYzA+gMhV0TEosvYcE5XrkqalI8DznM9Oxqptv4RT5HJ1saTnh/igR50zAOqZPN3RHmD9ZKQNSFPR7Fgz83xiXF3Gzh3v275m7tnBUgFseFkEhzC//G26ciaV5i9+HuHpkZMJUF1+kAL01YJY65UX+l32jH/nZdoIfCmrdY3Oi8uPOkXZq/SKPaaWzrvUMx5N7t57SS1LCWkrWjv+t+Cd5abFMlhPQMfW9VSg4xr92ecR2KFzSCHUDjqZ2vLD2LdoafwOdpa5ML7GVZE7kq6yzQ3F8vBq7eRsmN1ddEIq+y40uzWKSuMMcngGctxtWLP8r9e60+cahMdtCZXmGQmccgq5aTnUVtyk4dwmW9qpTBaPYF9IB4dIQnKwtIFzNOCWCcxGrcXldk/gCUpIO1Jk8oBQPsA8yx0cbbhQVWQU07enk8a8/V/xy1MSqxgREgGeFFObH417c9ul6noCOCe645ojhJBMaYZuaT7uB/iaDKmrffSHkb+cMw0TORwnL+Cq4glJCz1qOP4Fy/WpoJKzheF7/xvY1VawSIpVdoYslRyAUvTyvJ8D5fXP5PJq5KtJR9KvxyGWsqidOalZNzb5TER58wQtGzMlF6yYQtpEBr1rUx7FBrS6qWjg4L35Nw2vuiygh5v+vM2jGU61KBZm6AsVl60JS6DKFf1i4JAi+YcsPp+s1DjrpL0mIfgE8gvJbjlsUYdCMFomEvKcWM3fRPUJ/x3gx23+v7BJQGy52KKYUUMeb3wB5FpNvVz/8+H1Ojh1bOW5p4HL7racRZV5JAiSOhrI/K7xmFiA0nmy3WqeiHlOh8u5LfzRGrB7YyyHXe/c4YF3YLBA+UGCd+mtyIuMKJFd0tlp1bqedEipM4kwOodKhpsdq7Bx2mLSacBsDySnfCygEiNKoLOCLsrpCSY+xdx2sELwSvpsDjk8j9RsPwT7lljk5D/pMLEBGHMEgnzj/r0mfaPPeDm2sTpT3uDjELEQTNp2OA8usv1FDENos5MKeMjifQi4O9qeFV53EprCa05DkaeXqAsqUNaaKfPlTQctt5T4eHhxM1KspmO4HW01du5IUq2e04OZai14AwQHnuodO13RocmlzHuPH6bw1ps3FqKQl8Day8iR80ypQmjbmUO106Gyp1LRnaUROqkirSeOJPJ12KcPq1uewoRn4piWKIDX3Px+hctaI7xjRZJqrEYqgvEbb0zGU0ZRIpNlfN6H9JXTQmMqbshBnzJAWoacCLd7p5VLDagdOukGX6gGpPHvj+tG8WZrImc2Ce16TtLh4kxuZ6SMKqdGhbv0RWYhmK7x9UHlTFDWg08ih5pob2rvEQ4YG+48LkJFjUSChsfooVzwSlN7JpIOllTxthv0zwUaP/0n0mIXuIMW7+5EbzJek5MDA/NGi4gWzMO3N5GWqC15Z662oAfnLsmVHaUDh4TUp8FbWFr7zs/GaC+MZryERSM61cdWzT/1S9XcMndEbfS0YL4+qRdqLcACr6OWix2wa0wolqpOmiR1wM6PZPV5o64sqSYB1IFugSaKpr4YNFW1oIdQAostTMppIpn9KUaBhBzp9z+AsVy6d1RUagtweHU+9zXaPzRn9il+/DJJho2u4m8U3ntth1nHJLVM0blVgPhx89kxWHQQWIg7gwURCYQxP60A44pZvfoc="
+    ]
+   },
+   "command": "note-verify",
+   "expect": {},
+   "expect_valid": false,
+   "id": "note-root-swapped",
+   "note": "a different root under the original ML-DSA-44 cosignature"
+  },
+  {
+   "args": {
+    "file": "note/checkpoint_pq_repeated_hint.txt",
+    "key": [
+     "example.org/log+51f54196+AVrDeOveV22gxmppeoiKXFYmzzi2pGjDUH+LQn8DhOTQ",
+     "witness.example/ml-dsa-44+f355d477+BuzowEQbZofnEZmbP3xP9CC80MzeVCfnj3Ba05cqvK4twg4oqLnMCfc7L3nyhbTzloylOlSn3hHYtAp4PHnYzA+gMhV0TEosvYcE5XrkqalI8DznM9Oxqptv4RT5HJ1saTnh/igR50zAOqZPN3RHmD9ZKQNSFPR7Fgz83xiXF3Gzh3v275m7tnBUgFseFkEhzC//G26ciaV5i9+HuHpkZMJUF1+kAL01YJY65UX+l32jH/nZdoIfCmrdY3Oi8uPOkXZq/SKPaaWzrvUMx5N7t57SS1LCWkrWjv+t+Cd5abFMlhPQMfW9VSg4xr92ecR2KFzSCHUDjqZ2vLD2LdoafwOdpa5ML7GVZE7kq6yzQ3F8vBq7eRsmN1ddEIq+y40uzWKSuMMcngGctxtWLP8r9e60+cahMdtCZXmGQmccgq5aTnUVtyk4dwmW9qpTBaPYF9IB4dIQnKwtIFzNOCWCcxGrcXldk/gCUpIO1Jk8oBQPsA8yx0cbbhQVWQU07enk8a8/V/xy1MSqxgREgGeFFObH417c9ul6noCOCe645ojhJBMaYZuaT7uB/iaDKmrffSHkb+cMw0TORwnL+Cq4glJCz1qOP4Fy/WpoJKzheF7/xvY1VawSIpVdoYslRyAUvTyvJ8D5fXP5PJq5KtJR9KvxyGWsqidOalZNzb5TER58wQtGzMlF6yYQtpEBr1rUx7FBrS6qWjg4L35Nw2vuiygh5v+vM2jGU61KBZm6AsVl60JS6DKFf1i4JAi+YcsPp+s1DjrpL0mIfgE8gvJbjlsUYdCMFomEvKcWM3fRPUJ/x3gx23+v7BJQGy52KKYUUMeb3wB5FpNvVz/8+H1Ojh1bOW5p4HL7racRZV5JAiSOhrI/K7xmFiA0nmy3WqeiHlOh8u5LfzRGrB7YyyHXe/c4YF3YLBA+UGCd+mtyIuMKJFd0tlp1bqedEipM4kwOodKhpsdq7Bx2mLSacBsDySnfCygEiNKoLOCLsrpCSY+xdx2sELwSvpsDjk8j9RsPwT7lljk5D/pMLEBGHMEgnzj/r0mfaPPeDm2sTpT3uDjELEQTNp2OA8usv1FDENos5MKeMjifQi4O9qeFV53EprCa05DkaeXqAsqUNaaKfPlTQctt5T4eHhxM1KspmO4HW01du5IUq2e04OZai14AwQHnuodO13RocmlzHuPH6bw1ps3FqKQl8Day8iR80ypQmjbmUO106Gyp1LRnaUROqkirSeOJPJ12KcPq1uewoRn4piWKIDX3Px+hctaI7xjRZJqrEYqgvEbb0zGU0ZRIpNlfN6H9JXTQmMqbshBnzJAWoacCLd7p5VLDagdOukGX6gGpPHvj+tG8WZrImc2Ce16TtLh4kxuZ6SMKqdGhbv0RWYhmK7x9UHlTFDWg08ih5pob2rvEQ4YG+48LkJFjUSChsfooVzwSlN7JpIOllTxthv0zwUaP/0n0mIXuIMW7+5EbzJek5MDA/NGi4gWzMO3N5GWqC15Z662oAfnLsmVHaUDh4TUp8FbWFr7zs/GaC+MZryERSM61cdWzT/1S9XcMndEbfS0YL4+qRdqLcACr6OWix2wa0wolqpOmiR1wM6PZPV5o64sqSYB1IFugSaKpr4YNFW1oIdQAostTMppIpn9KUaBhBzp9z+AsVy6d1RUagtweHU+9zXaPzRn9il+/DJJho2u4m8U3ntth1nHJLVM0blVgPhx89kxWHQQWIg7gwURCYQxP60A44pZvfoc="
+    ]
+   },
+   "command": "note-verify",
+   "expect": {},
+   "expect_valid": false,
+   "id": "note-pq-repeated-hint",
+   "note": "ML-DSA-44 cosignature with a repeated hint index (CVE-2026-24850); a known key that fails rejects the note"
+  },
+  {
+   "args": {
+    "file": "note/checkpoint_cosig_time_changed.txt",
+    "key": [
+     "example.org/log+51f54196+AVrDeOveV22gxmppeoiKXFYmzzi2pGjDUH+LQn8DhOTQ",
+     "witness.example/ed25519+e7f073c4+BKgUuWkdHwr40K80Uyi2aSREG2ghFHuvsd9+dlVGmFxF"
+    ]
+   },
+   "command": "note-verify",
+   "expect": {},
+   "expect_valid": false,
+   "id": "note-cosignature-time-changed",
+   "note": "timestamp of the Ed25519 cosignature changed after signing"
+  },
+  {
+   "args": {
+    "file": "note/checkpoint_extension_pq.txt",
+    "key": [
+     "example.org/log+51f54196+AVrDeOveV22gxmppeoiKXFYmzzi2pGjDUH+LQn8DhOTQ",
+     "witness.example/ml-dsa-44+f355d477+BuzowEQbZofnEZmbP3xP9CC80MzeVCfnj3Ba05cqvK4twg4oqLnMCfc7L3nyhbTzloylOlSn3hHYtAp4PHnYzA+gMhV0TEosvYcE5XrkqalI8DznM9Oxqptv4RT5HJ1saTnh/igR50zAOqZPN3RHmD9ZKQNSFPR7Fgz83xiXF3Gzh3v275m7tnBUgFseFkEhzC//G26ciaV5i9+HuHpkZMJUF1+kAL01YJY65UX+l32jH/nZdoIfCmrdY3Oi8uPOkXZq/SKPaaWzrvUMx5N7t57SS1LCWkrWjv+t+Cd5abFMlhPQMfW9VSg4xr92ecR2KFzSCHUDjqZ2vLD2LdoafwOdpa5ML7GVZE7kq6yzQ3F8vBq7eRsmN1ddEIq+y40uzWKSuMMcngGctxtWLP8r9e60+cahMdtCZXmGQmccgq5aTnUVtyk4dwmW9qpTBaPYF9IB4dIQnKwtIFzNOCWCcxGrcXldk/gCUpIO1Jk8oBQPsA8yx0cbbhQVWQU07enk8a8/V/xy1MSqxgREgGeFFObH417c9ul6noCOCe645ojhJBMaYZuaT7uB/iaDKmrffSHkb+cMw0TORwnL+Cq4glJCz1qOP4Fy/WpoJKzheF7/xvY1VawSIpVdoYslRyAUvTyvJ8D5fXP5PJq5KtJR9KvxyGWsqidOalZNzb5TER58wQtGzMlF6yYQtpEBr1rUx7FBrS6qWjg4L35Nw2vuiygh5v+vM2jGU61KBZm6AsVl60JS6DKFf1i4JAi+YcsPp+s1DjrpL0mIfgE8gvJbjlsUYdCMFomEvKcWM3fRPUJ/x3gx23+v7BJQGy52KKYUUMeb3wB5FpNvVz/8+H1Ojh1bOW5p4HL7racRZV5JAiSOhrI/K7xmFiA0nmy3WqeiHlOh8u5LfzRGrB7YyyHXe/c4YF3YLBA+UGCd+mtyIuMKJFd0tlp1bqedEipM4kwOodKhpsdq7Bx2mLSacBsDySnfCygEiNKoLOCLsrpCSY+xdx2sELwSvpsDjk8j9RsPwT7lljk5D/pMLEBGHMEgnzj/r0mfaPPeDm2sTpT3uDjELEQTNp2OA8usv1FDENos5MKeMjifQi4O9qeFV53EprCa05DkaeXqAsqUNaaKfPlTQctt5T4eHhxM1KspmO4HW01du5IUq2e04OZai14AwQHnuodO13RocmlzHuPH6bw1ps3FqKQl8Day8iR80ypQmjbmUO106Gyp1LRnaUROqkirSeOJPJ12KcPq1uewoRn4piWKIDX3Px+hctaI7xjRZJqrEYqgvEbb0zGU0ZRIpNlfN6H9JXTQmMqbshBnzJAWoacCLd7p5VLDagdOukGX6gGpPHvj+tG8WZrImc2Ce16TtLh4kxuZ6SMKqdGhbv0RWYhmK7x9UHlTFDWg08ih5pob2rvEQ4YG+48LkJFjUSChsfooVzwSlN7JpIOllTxthv0zwUaP/0n0mIXuIMW7+5EbzJek5MDA/NGi4gWzMO3N5GWqC15Z662oAfnLsmVHaUDh4TUp8FbWFr7zs/GaC+MZryERSM61cdWzT/1S9XcMndEbfS0YL4+qRdqLcACr6OWix2wa0wolqpOmiR1wM6PZPV5o64sqSYB1IFugSaKpr4YNFW1oIdQAostTMppIpn9KUaBhBzp9z+AsVy6d1RUagtweHU+9zXaPzRn9il+/DJJho2u4m8U3ntth1nHJLVM0blVgPhx89kxWHQQWIg7gwURCYQxP60A44pZvfoc="
+    ]
+   },
+   "command": "note-verify",
+   "expect": {},
+   "expect_valid": false,
+   "id": "note-pq-cosignature-with-extension",
+   "note": "ML-DSA-44 cosignatures do not cover extension lines, so such a checkpoint is rejected for type 0x06"
+  },
+  {
+   "args": {
+    "file": "note/checkpoint_noncanonical_b64.txt",
+    "key": [
+     "example.org/log+51f54196+AVrDeOveV22gxmppeoiKXFYmzzi2pGjDUH+LQn8DhOTQ"
+    ]
+   },
+   "command": "note-verify",
+   "expect": {},
+   "expect_valid": false,
+   "id": "note-noncanonical-base64",
+   "note": "signature base64 with a non-zero padding bit (signed-note: decoders MUST reject)"
+  },
+  {
+   "args": {
+    "file": "note/checkpoint_duplicate_line.txt",
+    "key": [
+     "example.org/log+51f54196+AVrDeOveV22gxmppeoiKXFYmzzi2pGjDUH+LQn8DhOTQ"
+    ]
+   },
+   "command": "note-verify",
+   "expect": {},
+   "expect_valid": false,
+   "id": "note-duplicate-signature-line",
+   "note": "tlog-checkpoint: no two signature lines with the same key name and key ID"
+  },
+  {
+   "args": {
+    "file": "note/checkpoint_log.txt",
+    "key": [
+     "example.org/log+00000000+AVrDeOveV22gxmppeoiKXFYmzzi2pGjDUH+LQn8DhOTQ"
+    ]
+   },
+   "command": "note-verify",
+   "expect": {},
+   "expect_valid": false,
+   "id": "note-vkey-wrong-key-id",
+   "note": "vkey whose key ID does not match its key"
+  }
+ ],
+ "generated": "2026-12-10",
+ "generator": "tools/make_fixtures.py with pyca/cryptography 50.0.1 and Node.js v22.23.5",
+ "provenance": "all keys, artifacts, leaves and messages created fresh from os.urandom; no third-party test vectors",
+ "schema": "supplychain-envelope-stdlib/fixtures/2"
+}
